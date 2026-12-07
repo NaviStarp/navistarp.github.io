@@ -51,9 +51,12 @@ const {
         });
       });
 
-      // 2. Atajos de teclado para apertura ultrarrápida (1 -> Horario, 2 -> Apuntes)
+      // 2. Atajos de teclado para apertura ultrarrápida (1 -> Horario, 2 -> Apuntes, 3 -> Ágora)
       window.addEventListener('keydown', (e) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) {
           return;
         }
 
@@ -64,7 +67,7 @@ const {
           targetCard.classList.add('shortcut-active');
           setTimeout(() => {
             targetCard.classList.remove('shortcut-active');
-            window.open(targetCard.href, targetCard.target || '_blank');
+            window.location.href = targetCard.href;
           }, 120);
         }
       });
