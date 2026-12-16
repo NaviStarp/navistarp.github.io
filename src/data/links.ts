@@ -48,12 +48,12 @@ export const links: LinkItem[] = [
   },
   {
     id: "apuntes",
-    title: "Apuntes II_2 (Quartz)",
+    title: "Apuntes II_2 (Starlight)",
     description: "Publicación digital de apuntes del Grado en Ingeniería Informática y grafo de notas.",
-    url: "https://navistarp.github.io/II_2_Quartz/",
+    url: "https://navistarp.github.io/Starlight/",
     icon: "book",
     shortcut: "2",
-    tags: ["Quartz", "Universidad", "Notas"],
+    tags: ["Starlight", "Universidad", "Notas"],
     badge: {
       text: "Online",
       type: "live",
