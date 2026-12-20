@@ -44,7 +44,7 @@ const shortcutRange = shortcuts.length > 1
       <div class="shortcut-hint" aria-label={`Atajos de teclado ${shortcutRange}`}>
         <span class="shortcut-hint-label">Atajos:</span>
         {shortcuts.map((key) => (
-          <kbd class="kbd">{key}</kbd>
+          <kbd class="kbd" data-kbd={key}>{key}</kbd>
         ))}
       </div>
     </div>

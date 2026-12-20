@@ -121,7 +121,61 @@ const {
         });
       });
 
-      // 3. Atajos de teclado para apertura rápida (1, 2, 3...)
+      // 3. Animación fluida de selección y lanzamiento (clic/toque y atajos 1, 2, 3...)
+      const linksList = document.querySelector<HTMLElement>('.links-list');
+      const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isNavigating = false;
+
+      function resetLaunchState() {
+        isNavigating = false;
+        linksList?.classList.remove('has-launching');
+        document.querySelectorAll('.link-card.is-launching').forEach((el) => {
+          el.classList.remove('is-launching');
+        });
+        document.querySelectorAll('.kbd.kbd-active').forEach((el) => {
+          el.classList.remove('kbd-active');
+        });
+      }
+
+      function launchCard(card: HTMLAnchorElement, fromKeyboard = false) {
+        if (!card.href || card.href === '#' || isNavigating) return;
+
+        if (prefersReducedMotion()) {
+          window.location.href = card.href;
+          return;
+        }
+
+        isNavigating = true;
+
+        if (fromKeyboard) {
+          card.style.setProperty('--mouse-x', '50%');
+          card.style.setProperty('--mouse-y', '50%');
+        }
+
+        linksList?.classList.add('has-launching');
+        card.classList.add('is-launching');
+
+        const shortcut = card.dataset.shortcut;
+        if (shortcut) {
+          const kbd = document.querySelector<HTMLElement>(`.kbd[data-kbd="${shortcut}"]`);
+          kbd?.classList.add('kbd-active');
+        }
+
+        window.setTimeout(() => {
+          window.location.href = card.href;
+        }, 260);
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>('a.link-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+            return;
+          }
+          e.preventDefault();
+          launchCard(card, false);
+        });
+      });
+
       window.addEventListener('keydown', (e) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
           return;
@@ -133,14 +187,12 @@ const {
         const shortcut = e.key;
         const targetCard = document.querySelector<HTMLAnchorElement>(`a.link-card[data-shortcut="${shortcut}"]`);
 
-        if (targetCard && targetCard.href && targetCard.href !== '#') {
-          targetCard.classList.add('shortcut-active');
-          setTimeout(() => {
-            targetCard.classList.remove('shortcut-active');
-            window.location.href = targetCard.href;
-          }, 120);
+        if (targetCard) {
+          launchCard(targetCard, true);
         }
       });
+
+      window.addEventListener('pageshow', resetLaunchState);
     </script>
   </body>
 </html>

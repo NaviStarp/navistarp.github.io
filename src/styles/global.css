@@ -49,6 +49,7 @@
   --wip-hatch: rgba(255, 255, 255, 0.035);
   --scrollbar-thumb: rgba(255, 255, 255, 0.16);
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+  --card-elev-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.75);
 
   /* Columna centrada y enfocada en enlaces */
   --hub-max: 680px;
@@ -141,6 +142,7 @@
   --wip-hatch: rgba(0, 0, 0, 0.04);
   --scrollbar-thumb: rgba(0, 0, 0, 0.18);
   --scrollbar-thumb-hover: rgba(0, 0, 0, 0.30);
+  --card-elev-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.16);
 
   --accent-pill-bg-alpha: 0.10;
   --accent-pill-border-alpha: 0.26;
@@ -175,6 +177,7 @@
   --pattern-dot: rgba(255, 255, 255, 0.08);
   --pattern-line: rgba(255, 255, 255, 0.03);
   --wip-hatch: rgba(255, 255, 255, 0.03);
+  --card-elev-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.88);
 
   --accent-pill-bg-alpha: 0.10;
   --accent-pill-border-alpha: 0.24;
@@ -649,6 +652,7 @@ body {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   background-color: var(--surface-card);
+  animation: blueprint-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .info-clock {
@@ -755,6 +759,14 @@ body {
   font-size: 0.68rem;
   font-weight: 500;
   line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kbd.kbd-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  transform: scale(1.14);
 }
 
 /* --------------------------------------------------------------------------
@@ -804,6 +816,29 @@ body {
 /* --------------------------------------------------------------------------
    Lista vertical compacta de enlaces (protagonista en móvil y escritorio)
    -------------------------------------------------------------------------- */
+@keyframes blueprint-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-launch {
+  0% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.038);
+  }
+  100% {
+    transform: scale(1.028);
+  }
+}
+
 .links-list {
   display: flex;
   flex-direction: column;
@@ -823,30 +858,60 @@ body {
   color: inherit;
   text-decoration: none;
   min-width: 0;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
+  transform-origin: center;
+  will-change: transform;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blueprint-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
+
+.links-list .link-card:nth-child(1) { animation-delay: 35ms; }
+.links-list .link-card:nth-child(2) { animation-delay: 70ms; }
+.links-list .link-card:nth-child(3) { animation-delay: 105ms; }
+.links-list .link-card:nth-child(4) { animation-delay: 140ms; }
 
 .link-card > * {
   position: relative;
   z-index: 1;
 }
 
-.link-card-active:hover {
+.link-card-active:hover,
+.link-card-active:focus-visible {
   background-color: var(--surface);
-  z-index: 2;
+  border-color: rgb(var(--accent-rgb) / var(--accent-hover-border-alpha));
+  transform: scale(1.016);
+  box-shadow: var(--card-elev-shadow);
+  z-index: 4;
 }
 
 .link-card-active:focus-visible {
-  z-index: 3;
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
-.link-card.shortcut-active {
-  transform: scale(0.99);
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
-  z-index: 3;
+.link-card.is-launching {
+  z-index: 10;
+  background-color: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--card-elev-shadow), inset 0 0 0 1px rgb(var(--accent-rgb) / 0.35);
+  animation: card-launch 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.link-card.is-launching.cell-accent-top::before {
+  height: 3px;
+}
+
+.link-card.is-launching.cell-spotlight--accent::after {
+  opacity: 1;
+}
+
+.links-list.has-launching .link-card:not(.is-launching) {
+  opacity: 0.42;
+  transform: scale(0.988);
 }
 
 .link-card-wip {
@@ -879,11 +944,20 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.link-card-active:hover .card-icon-box {
+.link-card-active:hover .card-icon-box,
+.link-card-active:focus-visible .card-icon-box {
   background-color: var(--surface-elevated);
+  border-color: rgb(var(--accent-rgb) / 0.42);
+  transform: scale(1.06);
+}
+
+.link-card.is-launching .card-icon-box {
+  background-color: var(--surface-elevated);
+  border-color: rgb(var(--accent-rgb) / 0.55);
+  transform: scale(1.08);
 }
 
 .card-title {
@@ -917,7 +991,7 @@ body {
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-card-active:hover .shortcut-key,
@@ -925,6 +999,14 @@ body {
   background-color: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
+  transform: scale(1.08);
+}
+
+.link-card.is-launching .shortcut-key {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  transform: scale(1.12);
 }
 
 .card-arrow {
@@ -932,12 +1014,18 @@ body {
   align-items: center;
   justify-content: center;
   color: var(--text-dim);
-  transition: color 160ms ease, transform 160ms ease;
+  transition: color 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.link-card-active:hover .card-arrow {
+.link-card-active:hover .card-arrow,
+.link-card-active:focus-visible .card-arrow {
   color: var(--text-primary);
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
+}
+
+.link-card.is-launching .card-arrow {
+  color: var(--text-primary);
+  transform: translate(4px, -4px);
 }
 
 .card-desc {
@@ -1104,6 +1192,23 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .info-bar,
+  .link-card,
+  .link-card.is-launching {
+    animation: none !important;
+  }
+
+  .link-card-active:hover,
+  .link-card-active:focus-visible,
+  .link-card.is-launching,
+  .links-list.has-launching .link-card:not(.is-launching),
+  .link-card-active:hover .card-icon-box,
+  .link-card-active:hover .shortcut-key,
+  .link-card-active:hover .card-arrow,
+  .kbd.kbd-active {
+    transform: none !important;
   }
 
   .accent-progress__fill,
