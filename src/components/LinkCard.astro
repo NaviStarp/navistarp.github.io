@@ -22,6 +22,7 @@ const accent = link.accent ?? 'emerald';
         <div class="card-icon-box">
           <Icons name={link.icon} class="icon-sm" />
         </div>
+        <h2 class="card-title">{link.title}</h2>
         {link.category && (
           <span class="accent-pill">
             <span class="accent-dot" aria-hidden="true"></span>
@@ -31,10 +32,7 @@ const accent = link.accent ?? 'emerald';
       </div>
     </div>
 
-    <div class="card-body">
-      <h3 class="card-title">{link.title}</h3>
-      <p class="card-desc">{link.description}</p>
-    </div>
+    <p class="card-desc">{link.description}</p>
 
     <div class="card-footer">
       <div class="card-tags">
@@ -62,6 +60,7 @@ const accent = link.accent ?? 'emerald';
         <div class="card-icon-box">
           <Icons name={link.icon} class="icon-sm" />
         </div>
+        <h2 class="card-title">{link.title}</h2>
         {link.category && (
           <span class="accent-pill">
             <span class="accent-dot" aria-hidden="true"></span>
@@ -82,10 +81,7 @@ const accent = link.accent ?? 'emerald';
       </div>
     </div>
 
-    <div class="card-body">
-      <h3 class="card-title">{link.title}</h3>
-      <p class="card-desc">{link.description}</p>
-    </div>
+    <p class="card-desc">{link.description}</p>
 
     <div class="card-footer">
       <div class="card-tags">

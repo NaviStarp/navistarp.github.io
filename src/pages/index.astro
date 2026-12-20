@@ -19,15 +19,15 @@ const shortcuts = activeLinks
   <Header owner="navistarp" section="links" />
 
   <main class="blueprint-canvas">
-    <Hero activeCount={activeLinks.length} shortcuts={shortcuts} />
+    <Hero shortcuts={shortcuts} />
 
     <section class="section-block" aria-labelledby="links-section-title">
-      <div class="section-header">
-        <span class="section-eyebrow">01 / Accesos rápidos</span>
-        <h2 class="section-title" id="links-section-title">Proyectos y herramientas</h2>
-        <p class="section-desc">
-          Enlaces directos a utilidades, documentación académica y campus virtual.
-        </p>
+      <div class="section-bar">
+        <h1 class="section-eyebrow" id="links-section-title">01 / Accesos rápidos</h1>
+        <span class="section-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>{activeLinks.length} online</span>
+        </span>
       </div>
 
       <div class="blueprint-frame">
@@ -36,7 +36,7 @@ const shortcuts = activeLinks
         <span class="grid-crosshair grid-crosshair--bl" aria-hidden="true"></span>
         <span class="grid-crosshair grid-crosshair--br" aria-hidden="true"></span>
 
-        <div class="links-grid">
+        <div class="links-list">
           {links.map((link) => (
             <LinkCard link={link} />
           ))}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLUEPRINT EMERALD v3.1 — DESIGN SYSTEM
+   BLUEPRINT EMERALD v3.1 — DESIGN SYSTEM (COMPACT HUB VARIANT)
    3 achromatic modes (Dark default, Light WCAG AA, True OLED)
    Controlled 6-tone accent palette (excludes red & yellow/amber)
    ========================================================================== */
@@ -44,16 +44,19 @@
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.16);
   --crosshair-color: rgba(255, 255, 255, 0.24);
-  --pattern-dot: rgba(255, 255, 255, 0.09);
+  --pattern-dot: rgba(255, 255, 255, 0.085);
   --pattern-line: rgba(255, 255, 255, 0.035);
   --wip-hatch: rgba(255, 255, 255, 0.035);
   --scrollbar-thumb: rgba(255, 255, 255, 0.16);
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
 
-  /* Escala de amplitud — Balanced (Default) */
+  /* Columna centrada y enfocada en enlaces */
+  --hub-max: 680px;
+  --container-gutter: 1.25rem;
+  --section-gap: clamp(1.15rem, 2.5vh, 1.65rem);
+
+  /* Escalas de amplitud Blueprint Emerald */
   --container-max: 1240px;
-  --container-gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --section-gap: clamp(3.25rem, 5vw, 4.5rem);
   --cell-pad: clamp(1.5rem, 2.3vw, 2.2rem);
 
   /* Geometría afilada */
@@ -327,16 +330,17 @@ body {
 .h-6 { height: 22px; }
 
 /* --------------------------------------------------------------------------
-   Primitivas Blueprint Emerald (lienzo, bloques, cruces + y efectos)
+   Primitivas Blueprint Emerald (columna centrada, bloques y cruces +)
    -------------------------------------------------------------------------- */
 .blueprint-canvas {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--hub-max);
   margin-inline: auto;
   padding-inline: var(--container-gutter);
-  padding-block: var(--section-gap);
+  padding-block: clamp(1.25rem, 3.5vh, 2.5rem);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--section-gap);
   flex: 1;
 }
@@ -414,9 +418,9 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    460px circle at 12% 18%,
+    360px circle at 10% 50%,
     rgb(var(--primary-rgb) / 0.08),
-    transparent 62%
+    transparent 65%
   );
   pointer-events: none;
   z-index: 0;
@@ -458,23 +462,23 @@ body {
 .accent-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.18rem 0.6rem;
+  gap: 0.35rem;
+  padding: 0.14rem 0.5rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 500;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
   background: rgb(var(--accent-rgb) / var(--accent-pill-bg-alpha));
   border: 1px solid rgb(var(--accent-rgb) / var(--accent-pill-border-alpha));
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .accent-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   flex-shrink: 0;
@@ -520,9 +524,9 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
     rgb(var(--accent-rgb) / var(--accent-spotlight-alpha)),
-    transparent 68%
+    transparent 65%
   );
   opacity: 0;
   transition: opacity 220ms ease;
@@ -536,13 +540,13 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Cabecera sticky de borde a borde (56px)
+   Cabecera sticky compacta (52px)
    -------------------------------------------------------------------------- */
 .site-topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  height: 56px;
+  height: 52px;
   width: 100%;
   border-bottom: 1px solid var(--border);
   background-color: var(--header-bg);
@@ -552,22 +556,22 @@ body {
 
 .topbar-inner {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--hub-max);
   height: 100%;
   margin-inline: auto;
   padding-inline: var(--container-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .topbar-breadcrumb {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   letter-spacing: 0.01em;
   color: var(--text-muted);
   text-decoration: none;
@@ -575,8 +579,8 @@ body {
 }
 
 .topbar-brand-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: var(--radius-pill);
   background-color: var(--primary-accent);
   flex-shrink: 0;
@@ -610,14 +614,14 @@ body {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.6rem;
+  gap: 0.3rem;
+  padding: 0.26rem 0.52rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -635,41 +639,158 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Hero arquitectónico (2 columnas, gap 1px)
+   Barra compacta de información puntual (reloj + fecha + GitHub pequeño)
    -------------------------------------------------------------------------- */
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 1px;
-  background-color: var(--border);
+.info-bar {
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  background-color: var(--surface-card);
 }
 
-.hero-main-cell {
-  background-color: var(--surface-card);
-  padding: clamp(1.75rem, 3.2vw, 3rem);
+.info-clock {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
+  align-items: center;
+  gap: 0.75rem;
   min-width: 0;
 }
 
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.clock-display {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
-.eyebrow-row {
+.clock-time {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.clock-seconds {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.clock-divider {
+  width: 1px;
+  height: 18px;
+  background-color: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.clock-date {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.github-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-pill);
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.github-chip:hover {
+  background-color: var(--surface-elevated);
+  border-color: rgb(var(--primary-rgb) / 0.35);
+  color: var(--text-primary);
+}
+
+.shortcut-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.shortcut-hint-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 0.1rem;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 0.3rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-pill);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Barra de sección compacta (fuera y encima del bloque de enlaces)
+   -------------------------------------------------------------------------- */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.1rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--text-technical);
+}
+
+.section-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
 }
 
 .live-dot {
@@ -680,202 +801,12 @@ body {
   flex-shrink: 0;
 }
 
-.hero-title {
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  color: var(--text-primary);
-}
-
-.hero-subtitle {
-  font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
-  color: var(--text-muted);
-  max-width: 52ch;
-  line-height: 1.55;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.85rem 1.25rem;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.05rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--cta-bg);
-  background-color: var(--cta-bg);
-  color: var(--cta-text);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--cta-hover-bg);
-}
-
-.btn-primary:active {
-  transform: translateY(1px);
-}
-
-.shortcut-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
-.shortcut-hint-label {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding-inline: 0.35rem;
-  border-radius: 4px;
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface-pill);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-/* Celda derecha de telemetría / reloj */
-.hero-telemetry-cell {
-  background-color: var(--surface);
-  padding: clamp(1.75rem, 3vw, 2.75rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-width: 0;
-}
-
-.telemetry-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--text-dim);
-}
-
-.clock-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.clock-display {
-  display: flex;
-  align-items: baseline;
-  gap: 0.15rem;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.clock-time {
-  font-size: clamp(2.4rem, 4.2vw, 3.35rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  color: var(--text-primary);
-}
-
-.clock-seconds {
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 400;
-  color: var(--text-dim);
-}
-
-.clock-date {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-
-.telemetry-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-}
-
-.telemetry-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text-technical);
-}
-
 /* --------------------------------------------------------------------------
-   Encabezado de sección abierto (fuera y encima del blueprint-frame)
+   Lista vertical compacta de enlaces (protagonista en móvil y escritorio)
    -------------------------------------------------------------------------- */
-.section-block {
+.links-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.section-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.section-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--text-technical);
-}
-
-.section-title {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: var(--text-primary);
-}
-
-.section-desc {
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-  max-width: 58ch;
-}
-
-/* --------------------------------------------------------------------------
-   Rejilla de enlaces (3 columnas dentro de .blueprint-frame)
-   -------------------------------------------------------------------------- */
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background-color: var(--border);
 }
@@ -884,16 +815,14 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
-  padding: var(--cell-pad);
+  gap: 0.65rem;
+  padding: 1.05rem 1.2rem;
   background-color: var(--surface-card);
   border: 1px solid transparent;
   border-radius: 0;
   color: inherit;
   text-decoration: none;
   min-width: 0;
-  height: 100%;
   transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
 }
 
@@ -934,14 +863,14 @@ body {
 .card-top-left {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
   flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  min-width: 0;
 }
 
 .card-icon-box {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background-color: var(--surface-pill);
@@ -957,10 +886,19 @@ body {
   background-color: var(--surface-elevated);
 }
 
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
 .card-top-right {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
@@ -970,13 +908,13 @@ body {
   justify-content: center;
   min-width: 22px;
   height: 22px;
-  padding-inline: 0.35rem;
+  padding-inline: 0.32rem;
   border-radius: 4px;
   border: 1px solid var(--border-strong);
   background-color: var(--surface-pill);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   line-height: 1;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -1002,25 +940,9 @@ body {
   transform: translate(2px, -2px);
 }
 
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex: 1;
-}
-
-.card-title {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-  color: var(--text-primary);
-}
-
 .card-desc {
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
@@ -1029,8 +951,8 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.65rem 0.75rem;
-  padding-top: 1rem;
+  gap: 0.45rem 0.75rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--border);
 }
 
@@ -1038,28 +960,28 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .tag-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.16rem 0.48rem;
+  padding: 0.14rem 0.45rem;
   border-radius: 4px;
   border: 1px solid var(--border);
   background-color: var(--surface-pill);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   line-height: 1.3;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1084,27 +1006,27 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Footer
+   Footer compacto
    -------------------------------------------------------------------------- */
 .site-footer {
   width: 100%;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
 .site-footer-inner {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--hub-max);
   margin-inline: auto;
   padding-inline: var(--container-gutter);
-  padding-block: 1.35rem;
+  padding-block: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  gap: 0.5rem 1rem;
 }
 
 .site-footer a {
@@ -1118,25 +1040,19 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Responsive
+   Responsive móvil
    -------------------------------------------------------------------------- */
-@media (max-width: 860px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .links-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
+  :root {
+    --container-gutter: 1rem;
+  }
+
   .theme-btn-label {
     display: none;
   }
 
   .theme-btn {
-    padding: 0.38rem 0.5rem;
+    padding: 0.36rem 0.48rem;
   }
 
   .topbar-breadcrumb {
@@ -1144,8 +1060,39 @@ body {
     gap: 0.4rem;
   }
 
-  .shortcut-hint {
-    width: 100%;
+  .info-bar {
+    padding: 0.85rem 1rem;
+  }
+
+  .link-card {
+    padding: 0.95rem 1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .blueprint-canvas {
+    justify-content: flex-start;
+  }
+
+  .shortcut-hint,
+  .shortcut-key {
+    display: none;
+  }
+
+  .info-bar {
+    align-items: center;
+  }
+
+  .clock-time {
+    font-size: 1.15rem;
+  }
+
+  .clock-seconds {
+    font-size: 0.8rem;
+  }
+
+  .clock-date {
+    font-size: 0.78rem;
   }
 }
 
