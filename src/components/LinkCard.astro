@@ -8,73 +8,96 @@ interface Props {
 
 const { link } = Astro.props;
 const isPlaceholder = link.url === "#";
+const accent = link.accent ?? 'emerald';
 ---
 
 {isPlaceholder ? (
-  <div class="link-card link-card-wip" data-shortcut={link.shortcut}>
-    <div class="card-inner-centered">
-      <div class="card-top-row">
-        <div class={`card-icon icon-${link.icon}`}>
-          <Icons name={link.icon} class="w-5 h-5" />
+  <div
+    class="link-card link-card-wip cell-accent-top cell-wip"
+    data-accent={accent}
+    data-shortcut={link.shortcut}
+  >
+    <div class="card-top">
+      <div class="card-top-left">
+        <div class="card-icon-box">
+          <Icons name={link.icon} class="icon-sm" />
         </div>
-        <h2 class="card-title">{link.title}</h2>
-        {link.badge && (
-          <span class={`status-badge ${link.badge.type}`}>
-            {link.badge.text}
+        {link.category && (
+          <span class="accent-pill">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span>{link.category}</span>
           </span>
         )}
       </div>
+    </div>
 
+    <div class="card-body">
+      <h3 class="card-title">{link.title}</h3>
       <p class="card-desc">{link.description}</p>
+    </div>
 
-      {link.tags && link.tags.length > 0 && (
-        <div class="card-tags">
-          {link.tags.map((tag) => (
-            <span class="tag-badge">#{tag}</span>
-          ))}
-        </div>
+    <div class="card-footer">
+      <div class="card-tags">
+        {link.tags && link.tags.map((tag) => (
+          <span class="tag-badge">#{tag}</span>
+        ))}
+      </div>
+      {link.badge && (
+        <span class={`status-badge ${link.badge.type}`}>
+          {link.badge.text}
+        </span>
       )}
     </div>
   </div>
 ) : (
-  <a 
-    href={link.url} 
-    class="link-card link-card-active"
+  <a
+    href={link.url}
+    class="link-card link-card-active cell-accent-top cell-accent-hover cell-spotlight--accent"
     id={`link-${link.id}`}
+    data-accent={accent}
     data-shortcut={link.shortcut}
   >
-    {link.shortcut && (
-      <div class="shortcut-tag font-mono" title={`Presiona ${link.shortcut} para abrir`}>
-        <span class="shortcut-key">{link.shortcut}</span>
-      </div>
-    )}
-
-    <div class="card-inner-centered">
-      <div class="card-top-row">
-        <div class={`card-icon icon-${link.icon}`}>
-          <Icons name={link.icon} class="w-6 h-6" />
+    <div class="card-top">
+      <div class="card-top-left">
+        <div class="card-icon-box">
+          <Icons name={link.icon} class="icon-sm" />
         </div>
-        <h2 class="card-title">{link.title}</h2>
-        {link.badge && (
-          <span class={`status-badge ${link.badge.type}`}>
-            {link.badge.text}
+        {link.category && (
+          <span class="accent-pill">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span>{link.category}</span>
           </span>
         )}
       </div>
 
-      <p class="card-desc">{link.description}</p>
-
-      {link.tags && link.tags.length > 0 && (
-        <div class="card-tags">
-          {link.tags.map((tag) => (
-            <span class="tag-badge">#{tag}</span>
-          ))}
-        </div>
-      )}
+      <div class="card-top-right">
+        {link.shortcut && (
+          <kbd class="shortcut-key" title={`Presiona ${link.shortcut} para abrir`}>
+            {link.shortcut}
+          </kbd>
+        )}
+        <span class="card-arrow" aria-hidden="true">
+          <Icons name="arrow-up-right" class="icon-sm" />
+        </span>
+      </div>
     </div>
 
-    <div class="card-action-indicator" aria-hidden="true">
-      <Icons name="arrow-up-right" class="w-4 h-4" />
+    <div class="card-body">
+      <h3 class="card-title">{link.title}</h3>
+      <p class="card-desc">{link.description}</p>
+    </div>
+
+    <div class="card-footer">
+      <div class="card-tags">
+        {link.tags && link.tags.map((tag) => (
+          <span class="tag-badge">#{tag}</span>
+        ))}
+      </div>
+      {link.badge && (
+        <span class={`status-badge ${link.badge.type}`}>
+          {link.badge.text}
+        </span>
+      )}
     </div>
   </a>
 )}

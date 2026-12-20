@@ -1,0 +1,115 @@
+---
+import Icons from './Icons.astro';
+import { profile } from '../data/links';
+
+interface Props {
+  activeCount: number;
+  shortcuts?: string[];
+  githubUrl?: string;
+  githubUser?: string;
+}
+
+const {
+  activeCount,
+  shortcuts = ['1', '2', '3'],
+  githubUrl = 'https://github.com/navistarp',
+  githubUser = 'navistarp',
+} = Astro.props;
+
+const shortcutRange = shortcuts.length > 1
+  ? `${shortcuts[0]}–${shortcuts[shortcuts.length - 1]}`
+  : shortcuts[0] ?? '1';
+---
+
+<section class="blueprint-frame" aria-label="Resumen principal">
+  <span class="grid-crosshair grid-crosshair--tl grid-crosshair--emerald" aria-hidden="true"></span>
+  <span class="grid-crosshair grid-crosshair--tr" aria-hidden="true"></span>
+  <span class="grid-crosshair grid-crosshair--bl" aria-hidden="true"></span>
+  <span class="grid-crosshair grid-crosshair--br" aria-hidden="true"></span>
+
+  <div class="hero-grid">
+    <div class="hero-main-cell cell-dot-matrix cell-ambient-emerald">
+      <div class="hero-content">
+        <div class="eyebrow-row">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>{profile.handle} · {profile.statusText ?? 'Activo'}</span>
+        </div>
+
+        <h1 class="hero-title">{profile.greeting ?? profile.name}</h1>
+
+        <p class="hero-subtitle">
+          {profile.role}{profile.bio ? ` · ${profile.bio}` : ''}
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a href={githubUrl} class="btn-primary" title="Ver perfil de GitHub">
+          <Icons name="github" class="icon-sm" />
+          <span>github/{githubUser}</span>
+          <Icons name="arrow-up-right" class="icon-xs" />
+        </a>
+
+        <div class="shortcut-hint" aria-label={`Atajos de teclado ${shortcutRange}`}>
+          <span class="shortcut-hint-label">Atajos:</span>
+          {shortcuts.map((key) => (
+            <kbd class="kbd">{key}</kbd>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-telemetry-cell cell-tech-grid">
+      <div class="telemetry-label">Hora local // es-ES</div>
+
+      <div class="clock-block">
+        <div class="clock-display" aria-live="off">
+          <span class="clock-time" id="clock-time">--:--</span>
+          <span class="clock-seconds" id="clock-seconds">:--</span>
+        </div>
+        <p class="clock-date" id="clock-date">Cargando...</p>
+      </div>
+
+      <div class="telemetry-meta">
+        <span class="telemetry-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>{activeCount} online</span>
+        </span>
+        <span>teclas {shortcutRange}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+    const timeElem = document.getElementById('clock-time');
+    const secondsElem = document.getElementById('clock-seconds');
+    const dateElem = document.getElementById('clock-date');
+
+    if (timeElem) {
+      timeElem.textContent = `${hours}:${minutes}`;
+    }
+
+    if (secondsElem) {
+      secondsElem.textContent = `:${seconds}`;
+    }
+
+    if (dateElem) {
+      const options: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+      };
+      const dateStr = now.toLocaleDateString('es-ES', options);
+      dateElem.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>

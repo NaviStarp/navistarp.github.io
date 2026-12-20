@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { 
+const {
   title = "Navistarp · Dashboard & Accesos Rápidos",
   description = "Dashboard personal con accesos rápidos a mis proyectos y apuntes."
 } = Astro.props;
@@ -17,31 +17,101 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070d0a" />
+    <meta name="theme-color" content="#0a0a0a" id="theme-color-meta" />
     <meta name="description" content={description} />
-    
+
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    
-    <!-- Fuentes coincidentes con Quartz y Horario: Geist y JetBrains Mono -->
+
+    <!-- Tipografía Blueprint Emerald: Geist y JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" 
-      rel="stylesheet" 
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
     />
-    
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
     <title>{title}</title>
+
+    <!-- Aplicar modo guardado antes del primer pintado para evitar FOUC -->
+    <script is:inline>
+      (function () {
+        const metaColors = { dark: '#0a0a0a', light: '#ffffff', oled: '#000000' };
+        let theme = 'dark';
+        try {
+          const saved = localStorage.getItem('blueprint-theme');
+          if (saved === 'light' || saved === 'oled' || saved === 'dark') {
+            theme = saved;
+          }
+        } catch (e) {}
+        if (theme === 'dark') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = theme;
+        }
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          meta.setAttribute('content', metaColors[theme]);
+        }
+      })();
+    </script>
   </head>
   <body>
     <slot />
 
     <script>
-      // 1. Efecto spotlight interactivo en las tarjetas con tono esmeralda
-      document.querySelectorAll<HTMLElement>('.link-card').forEach((card) => {
+      const THEME_STORAGE_KEY = 'blueprint-theme';
+      const THEME_META_COLORS: Record<string, string> = {
+        dark: '#0a0a0a',
+        light: '#ffffff',
+        oled: '#000000',
+      };
+
+      function getCurrentTheme(): string {
+        const attr = document.documentElement.dataset.theme;
+        if (attr === 'light' || attr === 'oled') return attr;
+        return 'dark';
+      }
+
+      function applyTheme(theme: string) {
+        const next = theme === 'light' || theme === 'oled' ? theme : 'dark';
+        if (next === 'dark') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = next;
+        }
+
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          meta.setAttribute('content', THEME_META_COLORS[next]);
+        }
+
+        document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.setTheme === next ? 'true' : 'false');
+        });
+
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch {
+          // Ignorar si el almacenamiento está restringido
+        }
+      }
+
+      // 1. Sincronizar estado inicial del selector de modo
+      const initialTheme = getCurrentTheme();
+      document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.setTheme === initialTheme ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.setTheme;
+          if (target) applyTheme(target);
+        });
+      });
+
+      // 2. Spotlight contenido por celda (.cell-spotlight--accent)
+      document.querySelectorAll<HTMLElement>('.cell-spotlight--accent').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
@@ -51,7 +121,7 @@ const {
         });
       });
 
-      // 2. Atajos de teclado para apertura ultrarrápida (1 -> Horario, 2 -> Apuntes, 3 -> Ágora)
+      // 3. Atajos de teclado para apertura rápida (1, 2, 3...)
       window.addEventListener('keydown', (e) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
           return;
@@ -62,7 +132,7 @@ const {
 
         const shortcut = e.key;
         const targetCard = document.querySelector<HTMLAnchorElement>(`a.link-card[data-shortcut="${shortcut}"]`);
-        
+
         if (targetCard && targetCard.href && targetCard.href !== '#') {
           targetCard.classList.add('shortcut-active');
           setTimeout(() => {

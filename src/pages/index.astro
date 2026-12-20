@@ -1,28 +1,49 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 import LinkCard from '../components/LinkCard.astro';
 import Footer from '../components/Footer.astro';
 import { links } from '../data/links';
+
+const activeLinks = links.filter((link) => link.url !== '#');
+const shortcuts = activeLinks
+  .map((link) => link.shortcut)
+  .filter((key): key is string => Boolean(key));
 ---
 
-<Layout 
+<Layout
   title="Navistarp · Dashboard"
   description="Accesos rápidos a mis proyectos y herramientas."
 >
-  <main class="main-wrapper">
-    <Header />
+  <Header owner="navistarp" section="links" />
 
-    <section class="links-section" aria-label="Enlaces destacados">
-      <div class="section-label">
-        <span>Accesos Rápidos</span>
+  <main class="blueprint-canvas">
+    <Hero activeCount={activeLinks.length} shortcuts={shortcuts} />
+
+    <section class="section-block" aria-labelledby="links-section-title">
+      <div class="section-header">
+        <span class="section-eyebrow">01 / Accesos rápidos</span>
+        <h2 class="section-title" id="links-section-title">Proyectos y herramientas</h2>
+        <p class="section-desc">
+          Enlaces directos a utilidades, documentación académica y campus virtual.
+        </p>
       </div>
 
-      {links.map((link) => (
-        <LinkCard link={link} />
-      ))}
-    </section>
+      <div class="blueprint-frame">
+        <span class="grid-crosshair grid-crosshair--tl" aria-hidden="true"></span>
+        <span class="grid-crosshair grid-crosshair--tr" aria-hidden="true"></span>
+        <span class="grid-crosshair grid-crosshair--bl" aria-hidden="true"></span>
+        <span class="grid-crosshair grid-crosshair--br" aria-hidden="true"></span>
 
-    <Footer />
+        <div class="links-grid">
+          {links.map((link) => (
+            <LinkCard link={link} />
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
+
+  <Footer />
 </Layout>
